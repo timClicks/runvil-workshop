@@ -25,10 +25,10 @@ repository = "https://github.com/cppalliance/runvil-workshop"
 # in. All four name one commit, because two commits would be two copies
 # of every type the crates share. `version` beside `git` keeps cargo-deny's
 # wildcard check quiet.
-runvil = { version = "0.3.0", git = "https://github.com/cppalliance/runvil-harness", rev = "4afed45fe5a4198ee9c9617396377d83b88f5e16" }
-harness-gateway-client = { version = "0.3.0", git = "https://github.com/cppalliance/runvil-harness", rev = "4afed45fe5a4198ee9c9617396377d83b88f5e16" }
-plugin-web = { version = "0.3.0", git = "https://github.com/cppalliance/runvil-harness", rev = "4afed45fe5a4198ee9c9617396377d83b88f5e16" }
-plugin-mcp = { version = "0.3.0", git = "https://github.com/cppalliance/runvil-harness", rev = "4afed45fe5a4198ee9c9617396377d83b88f5e16" }
+runvil = { version = "0.3.0", git = "https://github.com/cppalliance/runvil-harness", rev = "52872e5f9c5129baed8eda3795e1bdbed83829ba" }
+harness-gateway-client = { version = "0.3.0", git = "https://github.com/cppalliance/runvil-harness", rev = "52872e5f9c5129baed8eda3795e1bdbed83829ba" }
+plugin-web = { version = "0.3.0", git = "https://github.com/cppalliance/runvil-harness", rev = "52872e5f9c5129baed8eda3795e1bdbed83829ba" }
+plugin-mcp = { version = "0.3.0", git = "https://github.com/cppalliance/runvil-harness", rev = "52872e5f9c5129baed8eda3795e1bdbed83829ba" }
 # The safe layer over the C Plugin contract, version 0.5, from its own
 # repository, pinned by commit. Only the library Plugin crates under
 # `crates/workshop/` name it, for `export_plugin!`. The commit is the one

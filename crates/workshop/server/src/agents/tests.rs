@@ -97,11 +97,10 @@ pub(super) async fn run_prompt_over(
     source: String,
     vfs: VfsRef,
 ) -> Result<Result<String, Error>, String> {
-    let host = Host {
-        packs,
-        prompts: Arc::new(move |_: &str| -> Result<String, Error> { Ok(source.clone()) }),
-        timer: Arc::new(TokioTimer),
-    };
+    let host = Host::new(".")
+        .with_packs(packs)
+        .with_prompt_finder(move |_: &str| -> Result<String, Error> { Ok(source.clone()) })
+        .with_timer(TokioTimer);
     run_agent_on(host, "browses", vfs).await
 }
 
@@ -253,11 +252,10 @@ async fn an_agent_executes_an_agent_of_the_folder_that_its_prompts_list_names() 
     std::fs::write(dir.path().join("outer.md"), outer).expect("write fixture");
     std::fs::write(dir.path().join("inner.md"), inner).expect("write fixture");
     let (packs, _) = host_packs(&Registry::new(), None, None);
-    let host = Host {
-        packs,
-        prompts: Arc::new(agent_finder(dir.path().to_path_buf())),
-        timer: Arc::new(TokioTimer),
-    };
+    let host = Host::new(dir.path())
+        .with_packs(packs)
+        .with_prompt_finder(agent_finder(dir.path().to_path_buf()))
+        .with_timer(TokioTimer);
 
     assert_eq!(
         run_agent_on(host, "outer", VfsRef::default()).await,
